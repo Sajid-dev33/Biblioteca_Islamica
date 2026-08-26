@@ -50,45 +50,47 @@ function cambiarTipoEnvio() {
     }
 }
 
-// 3. PROCESAR ENVÍO CON FORMSPREE (Formdata para soportar archivos adjuntos)
 async function enviarAporte(event) {
-    event.preventDefault(); // Detiene la recarga de la página
+    event.preventDefault();
 
     const status = document.getElementById('statusMensaje');
-    const form = document.getElementById('pdfForm');
     const btnSubmit = document.getElementById('btnSubmit');
 
-    // Crear paquete de datos con el formulario nativo (soporta archivos y texto)
-    const formData = new FormData(form);
+    const data = {
+        Libro: document.getElementById('nombreLibro').value,
+        Autor: document.getElementById('autorLibro').value,
+        Enlace_PDF: document.getElementById('linkPdf').value,
+        Notas: document.getElementById('mensajeUsuario').value
+    };
 
     status.style.color = '#f1d38a';
-    status.innerText = '⏳ Enviando documento a la biblioteca...';
+    status.innerText = '⏳ Enviando aporte...';
     btnSubmit.disabled = true;
 
     try {
         const response = await fetch('https://formspree.io/f/mdeonaod', {
             method: 'POST',
-            body: formData,
             headers: {
+                'Content-Type': 'application/json',
                 'Accept': 'application/json'
-            }
+            },
+            body: JSON.stringify(data)
         });
 
         if (response.ok) {
             status.style.color = '#4caf50';
-            status.innerText = '✅ ¡Aporte enviado con éxito! Nos llegará directamente a tu correo.';
-            form.reset();
-            cambiarTipoEnvio(); // Resetea a la vista inicial de URL
+            status.innerText = '✅ ¡Aporte recibido con éxito!';
+            document.getElementById('pdfForm').reset();
             setTimeout(() => {
                 cerrarModal();
                 btnSubmit.disabled = false;
             }, 3000);
         } else {
-            throw new Error('Error en la respuesta del servidor');
+            throw new Error();
         }
     } catch (error) {
         status.style.color = '#ff6b6b';
-        status.innerText = '❌ No se pudo enviar el archivo. Verifica tu conexión e inténtalo de nuevo.';
+        status.innerText = '❌ Error al enviar. Asegúrate de ingresar una URL válida (http://...)';
         btnSubmit.disabled = false;
     }
 }

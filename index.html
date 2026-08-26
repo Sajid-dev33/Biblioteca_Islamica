@@ -479,33 +479,13 @@
         <div class="modal-content">
             <span class="close-btn" onclick="cerrarModal()">&times;</span>
             <h2>📚 Enviar un Libro o Sugerencia</h2>
-            <p>Comparte un texto o documento para añadir a la biblioteca:</p>
+            <p>Comparte un enlace de Google Drive, Dropbox o web con el PDF:</p>
             
-            <!-- FORMULARIO CONECTADO DIRECTAMENTE A FORMSPREE CON SOPORTE PARA ARCHIVOS (enctype) -->
-            <form id="pdfForm" action="https://formspree.io/f/mdeonaod" method="POST" enctype="multipart/form-data" onsubmit="enviarAporte(event)">
-                
-                <input type="text" name="Libro" id="nombreLibro" placeholder="Título del Libro *" required>
-                <input type="text" name="Autor" id="autorLibro" placeholder="Autor / Erudito *" required>
-                
-                <!-- SELECCIÓN DEL TIPO DE ENVÍO -->
-                <label style="display: block; font-size: 0.85rem; color: #f1d38a; margin-bottom: 5px;">¿Cómo deseas enviar el libro?</label>
-                <select id="tipoEnvio" onchange="cambiarTipoEnvio()" style="width:100%; padding:10px; margin-bottom:12px; background:#0d0704; color:#fff; border:1px solid #443022; border-radius:6px;">
-                    <option value="url">🔗 Mediante enlace (Drive, Dropbox, etc.)</option>
-                    <option value="archivo">📁 Subir archivo PDF directamente</option>
-                </select>
-            
-                <!-- CAMPO ENLACE (OBLIGATORIO POR DEFECTO) -->
-                <div id="campoUrl">
-                    <input type="url" name="Enlace_PDF" id="linkPdf" placeholder="Enlace al PDF (http://...) *" required>
-                </div>
-            
-                <!-- CAMPO SUBIR ARCHIVO (OCULTO INICIALMENTE) -->
-                <div id="campoArchivo" style="display: none;">
-                    <label style="display: block; font-size: 0.8rem; color: #ccc; margin-bottom: 5px;">Selecciona el documento desde tu equipo (*):</label>
-                    <input type="file" name="Archivo_PDF" id="filePdf" accept=".pdf,.epub,.docx" style="padding: 8px;">
-                </div>
-            
-                <textarea name="Notas" id="mensajeUsuario" placeholder="Notas o descripción breve del libro... *" required></textarea>
+            <form id="pdfForm" onsubmit="enviarAporte(event)">
+                <input type="text" id="nombreLibro" placeholder="Título del Libro *" required>
+                <input type="text" id="autorLibro" placeholder="Autor / Erudito *" required>
+                <input type="url" id="linkPdf" placeholder="Enlace al PDF (Drive, Dropbox, etc.) *" required>
+                <textarea id="mensajeUsuario" placeholder="Notas o descripción breve del libro... *" required></textarea>
                 
                 <button type="submit" class="btn-enviar" id="btnSubmit">✉️ Enviar Aporte</button>
             </form>
